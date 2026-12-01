@@ -7,7 +7,7 @@
     "admin/dashboard"
   ],
   "devDependencies": {
-    "@wordpress/scripts": "^23.7.2",
+    "@wordpress/scripts": "^37.2.0",
     "grunt": "^1.5.3",
     "grunt-contrib-clean": "^2.0.0",
     "grunt-contrib-compress": "^2.0.0",
