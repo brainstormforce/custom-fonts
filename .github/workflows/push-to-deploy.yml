@@ -1,25 +1,99 @@
 name: Deploy to WordPress.org
+
+# Runs automatically after "Tag & Release" via workflow_run. That workflow creates
+# the tag with GITHUB_TOKEN, and GitHub never fires `push: tags` for it, so the tag
+# push alone cannot be relied on. A tag pushed by a person still deploys through
+# `push: tags`, and workflow_dispatch can deploy an existing tag by hand.
 on:
   push:
     tags:
     - "*"
+  workflow_run:
+    workflows: ["Tag & Release"]
+    types: [completed]
+    branches: [master]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Git tag to deploy (e.g. v2.1.19)
+        required: true
+        type: string
+
+# Deploys run one at a time, so a second trigger for the same release sees what
+# the first one published.
+concurrency:
+  group: deploy-to-wordpress-org
+  cancel-in-progress: false
+
 jobs:
+  resolve:
+    name: Resolve release tag
+    runs-on: ubuntu-latest
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    outputs:
+      deploy: ${{ steps.resolve.outputs.deploy }}
+      tag: ${{ steps.resolve.outputs.tag }}
+      version: ${{ steps.resolve.outputs.version }}
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        ref: ${{ inputs.tag || github.event.workflow_run.head_sha || github.ref }}
+        fetch-depth: 0
+
+    - name: Resolve tag & version
+      id: resolve
+      env:
+        EVENT_NAME: ${{ github.event_name }}
+        INPUT_TAG: ${{ inputs.tag }}
+        RUN_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+      run: |
+        HEAD_SHA=$(git rev-parse HEAD)
+
+        case "$EVENT_NAME" in
+          workflow_run)
+            # Tag & Release only tags when the version changed. If the tag does not
+            # point at the commit it ran on, nothing new was released.
+            VERSION=$(sed -nE 's/^[[:space:]]*\*?[[:space:]]*Version:[[:space:]]*([0-9][0-9a-zA-Z.-]*).*/\1/p' custom-fonts.php | head -1)
+            TAG="v$VERSION"
+            TAG_SHA=$(git rev-parse -q --verify "refs/tags/$TAG^{commit}" || true)
+            if [ "$TAG_SHA" != "$RUN_HEAD_SHA" ]; then
+              echo "Tag $TAG does not point at $RUN_HEAD_SHA. Nothing to deploy."
+              echo "deploy=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            # A tag pushed by hand has already deployed through `push: tags`.
+            if curl -sfI "https://plugins.svn.wordpress.org/custom-fonts/tags/$VERSION/" > /dev/null; then
+              echo "Version $VERSION is already on WordPress.org. Nothing to deploy."
+              echo "deploy=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            ;;
+          workflow_dispatch) TAG="$INPUT_TAG" ;;
+          push)              TAG="$GITHUB_REF_NAME" ;;
+        esac
+
+        git fetch --no-tags origin master:refs/remotes/origin/master
+        if ! git merge-base --is-ancestor "$HEAD_SHA" refs/remotes/origin/master; then
+          echo "::error::Tag $TAG ($HEAD_SHA) is not reachable from master. Refusing to deploy."
+          exit 1
+        fi
+
+        {
+          echo "deploy=true"
+          echo "tag=$TAG"
+          echo "version=${TAG#v}"
+        } >> "$GITHUB_OUTPUT"
+
   tag:
     name: New tag
+    needs: resolve
+    if: needs.resolve.outputs.deploy == 'true'
     runs-on: ubuntu-latest
     environment: production
     steps:
-    - uses: actions/checkout@master
+    - uses: actions/checkout@v4
       with:
-        fetch-depth: 0
-
-    - name: Verify release tag is reachable from master
-      run: |
-        git fetch --no-tags --depth=50 origin master:refs/remotes/origin/master
-        if ! git merge-base --is-ancestor "$GITHUB_SHA" refs/remotes/origin/master; then
-          echo "::error::Tag $GITHUB_REF_NAME ($GITHUB_SHA) is not reachable from master. Refusing to deploy."
-          exit 1
-        fi
+        ref: ${{ needs.resolve.outputs.tag }}
 
     - name: Use Node.js 14.x
       uses: actions/setup-node@v3
@@ -34,11 +108,5 @@ jobs:
       env:
         SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
         SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
-
-    - name: SVN Update
-      run: |
-        # Subversion is no longer pre-installed on ubuntu-latest runners.
-        if ! command -v svn >/dev/null 2>&1; then
-          sudo apt-get update && sudo apt-get install -y subversion
-        fi
-        svn update --set-depth=infinity
+        # GITHUB_REF is a branch on workflow_run/workflow_dispatch, so pass the version explicitly.
+        VERSION: ${{ needs.resolve.outputs.version }}
