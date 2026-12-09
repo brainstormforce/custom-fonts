@@ -186,20 +186,36 @@ if ( ! class_exists( 'Bsf_Custom_Fonts_Render' ) ) :
 					foreach ( $font_files as $font_file ) {
 						$font_url = content_url( '/bcf-fonts/' . $folder . '/' . basename( $font_file ) );
 
-						preg_match( '/(.*)-([0-9a-z]+)-(\w+)\d*\.(woff2|woff|ttf|otf|eot|svg)/', basename( $font_file ), $matches );
+						// File names look like `{font}-{weight}-{style}{index}.{ext}`, e.g. `lato-400-normal0.woff2`.
+						// The trailing index separates the subset files of one variation and is not part of the font style.
+						preg_match( '/^(.*)-([0-9a-z]+)-([a-z]+)(\d*)\.(woff2|woff|ttf|otf|eot|svg)$/i', basename( $font_file ), $matches );
 
 						if ( count( $matches ) ) {
 							$font_name   = trim( $matches[1] );
 							$font_weight = $matches[2];
-							$font_style  = $matches[3];
-							$file_format = $matches[4];
+							$font_style  = strtolower( $matches[3] );
+							$file_index  = $matches[4];
+							$file_format = strtolower( $matches[5] );
+							$key         = "$font_name|$font_weight|$font_style|$file_index";
 
-							$font_variations[ "$font_name-$font_weight-$font_style" ][ $file_format ] = $font_url;
+							if ( ! isset( $font_variations[ $key ] ) ) {
+								$font_variations[ $key ] = array(
+									'font_name'   => $font_name,
+									'font_weight' => $font_weight,
+									'font_style'  => $font_style,
+									'formats'     => array(),
+								);
+							}
+
+							$font_variations[ $key ]['formats'][ $file_format ] = $font_url;
 						}
 					}
 
-					foreach ( $font_variations as $key => $formats ) {
-						list($font_name, $font_weight, $font_style) = explode( '-', $key );
+					foreach ( $font_variations as $variation ) {
+						$font_name   = $variation['font_name'];
+						$font_weight = $variation['font_weight'];
+						$font_style  = $variation['font_style'];
+						$formats     = $variation['formats'];
 
 						$src = array();
 						if ( ! empty( $formats['woff2'] ) ) {

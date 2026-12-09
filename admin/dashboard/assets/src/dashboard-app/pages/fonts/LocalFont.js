@@ -4,6 +4,7 @@ import { useDispatch } from 'react-redux';
 import apiFetch from '@wordpress/api-fetch';
 import { Snackbar } from "@wordpress/components";
 import Custom_Fonts_Icons from "@Common/svg-icons";
+import { FONT_MIME_TYPES } from "@Common/font-mime-types";
 
 const LocalVariationItem = ({
 	id,
@@ -30,6 +31,9 @@ const LocalVariationItem = ({
 			title: __( 'Select or Upload Font', 'custom-fonts' ),
 			button: {
 				text: __( 'Use Font', 'custom-fonts' ),
+			},
+			library: {
+				type: FONT_MIME_TYPES, // Show font files only, not the whole media library.
 			},
 			multiple: true, // Set to true to allow multiple files to be selected
 		})
@@ -332,13 +336,13 @@ const LocalFont = () => {
 			body: formData,
 		} ).then( (response) => {
 			if ( response.success ) {
-				fontUpdated('Variation Added Successfully!');
+				fontUpdated( __( 'Font Added Successfully!', 'custom-fonts' ) );
 			}
 			setAddingFont(false);
 		})
 		.catch((error) => {
 			console.error('Error during API request:', error);
-			fontUpdated('Failed to add variation. Please try again.');
+			fontUpdated( __( 'Failed to add font. Please try again.', 'custom-fonts' ) );
 			setAddingFont(false);
 		});
 		
