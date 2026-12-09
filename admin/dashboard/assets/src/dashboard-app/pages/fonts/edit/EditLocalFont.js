@@ -3,6 +3,7 @@ import { __ } from "@wordpress/i18n";
 import apiFetch from '@wordpress/api-fetch';
 import { useSelector, useDispatch } from 'react-redux';
 import Custom_Fonts_Icons from "@Common/svg-icons";
+import { FONT_MIME_TYPES } from "@Common/font-mime-types";
 
 const EditLocalVariationItem = ({
 	id,
@@ -35,6 +36,9 @@ const EditLocalVariationItem = ({
 			title: __( 'Select or Upload Font', 'custom-fonts' ),
 			button: {
 				text: __( 'Use Font', 'custom-fonts' ),
+			},
+			library: {
+				type: FONT_MIME_TYPES, // Show font files only, not the whole media library.
 			},
 			multiple: true, // Set to true to allow multiple files to be selected
 		})

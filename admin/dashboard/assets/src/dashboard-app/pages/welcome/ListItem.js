@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { __, sprintf } from "@wordpress/i18n";
+import { __, _n, sprintf } from "@wordpress/i18n";
 import apiFetch from '@wordpress/api-fetch';
 import EditFont from "../fonts/edit/EditFont";
 import { useSelector, useDispatch } from 'react-redux';
@@ -172,6 +172,8 @@ const ListItem = ({ item }) => {
 		setCheckDelete(false);
 	}
 
+	const variationCount = item['fonts-data']['variations'] ? item['fonts-data']['variations'].length : 0;
+
 	return (
 		<>
 			<div className={`${active || checkDelete ? "bg-white active-state" : ""} bg-white transition-colors hover:bg-[#f6f7f7]`}>
@@ -179,7 +181,11 @@ const ListItem = ({ item }) => {
 					{ getAssetDetail(item) }
 					<div className="flex items-center px-6 mobile:block">
 					<h1 className="text-xl" style={{ fontFamily: item.title, fontWeight: "normal", fontSize: "1.5rem" }}> {item['fonts-data'].font_name} </h1>
-						<div className="sm:ml-3 mobile:mt-3 text-sm"> {`(${item['fonts-data']['variations'] ? item['fonts-data']['variations'].length : 0} ${__( 'variants', 'custom-fonts' )})`} </div>
+						<div className="sm:ml-3 mobile:mt-3 text-sm"> { sprintf(
+							/* translators: %d: Number of font variants. */
+							_n( '(%d variant)', '(%d variants)', variationCount, 'custom-fonts' ),
+							variationCount
+						) } </div>
 					</div>
 					<div className="flex px-6">
 						{checkDelete ? (

@@ -1,42 +1,57 @@
-# Copyright (C) 2024 Brainstorm Force
-# This file is distributed under the same license as the Custom Fonts package.
+# Copyright (C) 2026 Brainstorm Force
+# This file is distributed under the same license as the Custom Fonts plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Custom Fonts 2.1.7\n"
+"Project-Id-Version: Custom Fonts 2.1.19\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/custom-fonts\n"
-"POT-Creation-Date: 2024-09-23 05:46:00+00:00\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=utf-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"PO-Revision-Date: 2024-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: en\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Poedit-Country: United States\n"
-"X-Poedit-SourceCharset: UTF-8\n"
-"X-Poedit-KeywordsList: "
-"__;_e;_x:1,2c;_ex:1,2c;_n:1,2;_nx:1,2,4c;_n_noop:1,2;_nx_noop:1,2,3c;esc_"
-"attr__;esc_html__;esc_attr_e;esc_html_e;esc_attr_x:1,2c;esc_html_x:1,2c;\n"
-"X-Poedit-Basepath: ../\n"
-"X-Poedit-SearchPath-0: .\n"
-"X-Poedit-Bookmarks: \n"
-"X-Textdomain-Support: yes\n"
-"X-Generator: grunt-wp-i18n 1.0.3\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-09T11:08:09+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: custom-fonts\n"
 
-#: admin/bsf-analytics/class-bsf-analytics.php:216
+#. Plugin Name of the plugin
+#: custom-fonts.php
+msgid "Custom Fonts"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: custom-fonts.php
+msgid "http://www.wpastra.com/"
+msgstr ""
+
+#. Description of the plugin
+#: custom-fonts.php
+msgid "Upload custom fonts or host Google fonts locally to enhance performance, privacy, and get full site editing support for improved typography!"
+msgstr ""
+
+#. Author of the plugin
+#: custom-fonts.php
+msgid "Brainstorm Force"
+msgstr ""
+
+#. Author URI of the plugin
+#: custom-fonts.php
+msgid "http://www.brainstormforce.com"
+msgstr ""
+
 #. translators: %s product name
-msgid ""
-"Want to help make <strong>%1s</strong> even more awesome? Allow us to "
-"collect non-sensitive diagnostic data and usage information. "
+#: admin/bsf-analytics/class-bsf-analytics.php:216
+#, php-format
+msgid "Want to help make <strong>%1s</strong> even more awesome? Allow us to collect non-sensitive diagnostic data and usage information. "
 msgstr ""
 
 #: admin/bsf-analytics/class-bsf-analytics.php:219
+#: admin/dashboard/assets/src/dashboard-app/pages/welcome/Settings.js:252
 msgid "This will be applicable for all sites from the network."
 msgstr ""
 
-#: admin/bsf-analytics/class-bsf-analytics.php:243
 #. translators: %s usage doc link
+#: admin/bsf-analytics/class-bsf-analytics.php:243
 msgid " Know More."
 msgstr ""
 
@@ -49,11 +64,13 @@ msgid "No Thanks"
 msgstr ""
 
 #: admin/bsf-analytics/class-bsf-analytics.php:364
+#: admin/dashboard/assets/src/dashboard-app/pages/welcome/Settings.js:209
 msgid "Usage Tracking"
 msgstr ""
 
-#: admin/bsf-analytics/class-bsf-analytics.php:408
 #. translators: %s Product title
+#: admin/bsf-analytics/class-bsf-analytics.php:408
+#, php-format
 msgid "Allow %s products to track non-sensitive usage tracking data."
 msgstr ""
 
@@ -101,55 +118,60 @@ msgstr ""
 msgid "900 Ultra-Bold"
 msgstr ""
 
-#: admin/dashboard/includes/class-bsf-custom-fonts-admin-ajax.php:57
+#: admin/dashboard/includes/class-bsf-custom-fonts-admin-ajax.php:78
 msgid "Sorry, you are not allowed to do this operation."
 msgstr ""
 
-#: admin/dashboard/includes/class-bsf-custom-fonts-admin-ajax.php:58
+#: admin/dashboard/includes/class-bsf-custom-fonts-admin-ajax.php:79
 msgid "Nonce validation failed"
 msgstr ""
 
-#: admin/dashboard/includes/class-bsf-custom-fonts-admin-ajax.php:59
+#: admin/dashboard/includes/class-bsf-custom-fonts-admin-ajax.php:80
 msgid "Sorry, something went wrong."
 msgstr ""
 
-#: admin/dashboard/includes/class-bsf-custom-fonts-admin-ajax.php:60
+#: admin/dashboard/includes/class-bsf-custom-fonts-admin-ajax.php:81
 msgid "No post data found!"
 msgstr ""
 
-#: admin/dashboard/includes/class-bsf-custom-fonts-admin-ajax.php:147
+#: admin/dashboard/includes/class-bsf-custom-fonts-admin-ajax.php:156
 msgid "Successfully created the Font!"
 msgstr ""
 
-#: admin/dashboard/includes/class-bsf-custom-fonts-admin-ajax.php:210
+#: admin/dashboard/includes/class-bsf-custom-fonts-admin-ajax.php:219
 msgid "Successfully created the Font! "
 msgstr ""
 
-#: admin/dashboard/includes/class-bsf-custom-fonts-admin-ajax.php:261
+#: admin/dashboard/includes/class-bsf-custom-fonts-admin-ajax.php:270
 msgid "Successfully updated the Font!"
 msgstr ""
 
-#: admin/dashboard/includes/class-bsf-custom-fonts-admin-ajax.php:306
+#: admin/dashboard/includes/class-bsf-custom-fonts-admin-ajax.php:315
 msgid "Successfully deleted the Font!"
 msgstr ""
 
-#: admin/dashboard/includes/class-bsf-custom-fonts-admin-ajax.php:335
+#: admin/dashboard/includes/class-bsf-custom-fonts-admin-ajax.php:344
 msgid "Switched preloading fonts!"
 msgstr ""
 
-#: admin/dashboard/includes/class-bsf-custom-fonts-menu.php:579
-#. translators: 1: Custom Fonts, 2: Plugin rating link
-msgid ""
-"Enjoyed %1$s? Please leave us a %2$s rating. We really appreciate your "
-"support!"
+#: admin/dashboard/includes/class-bsf-custom-fonts-menu.php:88
+#: includes/class-bsf-custom-fonts-taxonomy.php:83
+msgctxt "Menu title"
+msgid "Custom Fonts"
 msgstr ""
 
-#: classes/class-bsf-custom-fonts-render.php:176
+#. translators: 1: Custom Fonts, 2: Plugin rating link
+#: admin/dashboard/includes/class-bsf-custom-fonts-menu.php:582
+#, php-format
+msgid "Enjoyed %1$s? Please leave us a %2$s rating. We really appreciate your support!"
+msgstr ""
+
+#: classes/class-bsf-custom-fonts-render.php:291
 msgid "Custom"
 msgstr ""
 
-#: classes/class-bsf-custom-fonts-render.php:444
 #. translators: 1: Astra theme from wordpress.org
+#: classes/class-bsf-custom-fonts-render.php:559
 msgid "Custom Fonts Plugin requires minimum 1.0.16 version of the Astra Theme."
 msgstr ""
 
@@ -161,21 +183,37 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: includes/class-bcf-google-fonts-compatibility.php:686
+#: includes/class-bcf-google-fonts-compatibility.php:109
+msgid "You do not have permission to perform this action."
+msgstr ""
+
+#: includes/class-bcf-google-fonts-compatibility.php:113
+msgid "Security check failed. Please try again."
+msgstr ""
+
+#: includes/class-bcf-google-fonts-compatibility.php:720
 msgid "There was some error in deleting the font."
 msgstr ""
 
-#: includes/class-bcf-google-fonts-compatibility.php:711
+#: includes/class-bcf-google-fonts-compatibility.php:745
 msgid "Successfully deleted font."
 msgstr ""
 
 #: includes/class-bsf-custom-fonts-admin.php:124
 #: includes/class-bsf-custom-fonts-admin.php:305
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/preview/EditGooglePreviewItem.js:19
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/preview/EditGooglePreviewItem.js:24
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/preview/GFontVariation.js:10
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/preview/GFontVariation.js:15
+#: admin/dashboard/assets/src/dashboard-app/pages/welcome/ListItem.js:16
+#: admin/dashboard/assets/src/dashboard-app/pages/welcome/ListItem.js:235
 msgid "Remove"
 msgstr ""
 
 #: includes/class-bsf-custom-fonts-admin.php:132
 #: includes/class-bsf-custom-fonts-admin.php:217
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/EditLocalFont.js:446
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/LocalFont.js:463
 msgid "Add Font Variation"
 msgstr ""
 
@@ -319,6 +357,16 @@ msgstr ""
 msgid "Upload"
 msgstr ""
 
+#: includes/class-bsf-custom-fonts-posttype.php:83
+msgctxt "font general name"
+msgid "Custom Fonts"
+msgstr ""
+
+#: includes/class-bsf-custom-fonts-posttype.php:84
+msgctxt "font singular name"
+msgid "Font"
+msgstr ""
+
 #: includes/class-bsf-custom-fonts-posttype.php:85
 msgid "Search Font"
 msgstr ""
@@ -330,6 +378,8 @@ msgstr ""
 
 #: includes/class-bsf-custom-fonts-posttype.php:87
 #: includes/class-bsf-custom-fonts-taxonomy.php:90
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/EditGoogleFont.js:95
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/EditLocalFont.js:349
 msgid "Edit Font"
 msgstr ""
 
@@ -356,6 +406,11 @@ msgstr ""
 msgid "Font"
 msgstr ""
 
+#: includes/class-bsf-custom-fonts-taxonomy.php:85
+msgctxt "Admin menu name"
+msgid "Custom Fonts"
+msgstr ""
+
 #: includes/class-bsf-custom-fonts-taxonomy.php:86
 msgid "Search Fonts"
 msgstr ""
@@ -369,6 +424,8 @@ msgid "Parent Font:"
 msgstr ""
 
 #: includes/class-bsf-custom-fonts-taxonomy.php:92
+#: admin/dashboard/assets/src/dashboard-app/pages/welcome/Welcome.js:76
+#: admin/dashboard/assets/src/dashboard-app/pages/welcome/Welcome.js:109
 msgid "Add New Font"
 msgstr ""
 
@@ -384,7 +441,16 @@ msgstr ""
 msgid "Sorry, you cannot list resources."
 msgstr ""
 
-#: includes/white-label.php:18 includes/white-label.php:23
+#: includes/rest-api/class-cf-bsf-analytics-compatibility.php:121
+msgid "Tracking disabled by white label settings"
+msgstr ""
+
+#: includes/rest-api/class-cf-bsf-analytics-compatibility.php:137
+msgid "Tracking status updated successfully."
+msgstr ""
+
+#: includes/white-label.php:18
+#: includes/white-label.php:23
 msgid "Custom Fonts Branding"
 msgstr ""
 
@@ -400,48 +466,403 @@ msgstr ""
 msgid "WordPress Nonce not validated."
 msgstr ""
 
-#. Plugin Name of the plugin/theme
-msgid "Custom Fonts"
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/AddFont.js:44
+msgid "Local Fonts"
 msgstr ""
 
-#. Plugin URI of the plugin/theme
-msgid "http://www.wpastra.com/"
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/AddFont.js:54
+msgid "Google Fonts"
 msgstr ""
 
-#. Description of the plugin/theme
-msgid ""
-"Upload your own custom font or choose from a vast collection of Google "
-"fonts, all hosted directly on your server. Enjoy improved performance, "
-"enhanced privacy, and full site editing theme support. Take control of your "
-"website's typography without compromising performance, privacy or "
-"compliance!"
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/AddFont.js:66
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/AddFont.js:67
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/EditFont.js:94
+msgid "Font Preview"
 msgstr ""
 
-#. Author of the plugin/theme
-msgid "Brainstorm Force"
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/AddFont.js:83
+msgid "Font preview will appear here. Please select a font file."
 msgstr ""
 
-#. Author URI of the plugin/theme
-msgid "http://www.brainstormforce.com"
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/AddFont.js:84
+msgid "Font preview will appear here. Please select a font."
 msgstr ""
 
-#: admin/dashboard/includes/class-bsf-custom-fonts-menu.php:88
-#: includes/class-bsf-custom-fonts-taxonomy.php:83
-msgctxt "Menu title"
-msgid "Custom Fonts"
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/EditGoogleFont.js:20
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/EditLocalFont.js:178
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/preview/EditGooglePreviewItem.js:39
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/GoogleFont.js:25
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/LocalFont.js:178
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/preview/GFontVariation.js:30
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/preview/LFontVariation.js:21
+#: admin/dashboard/assets/src/dashboard-app/pages/welcome/ListItem.js:70
+msgid "Italic"
 msgstr ""
 
-#: includes/class-bsf-custom-fonts-posttype.php:83
-msgctxt "font general name"
-msgid "Custom Fonts"
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/EditGoogleFont.js:25
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/preview/EditGooglePreviewItem.js:44
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/GoogleFont.js:30
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/preview/GFontVariation.js:35
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/preview/LFontVariation.js:33
+#: admin/dashboard/assets/src/dashboard-app/pages/welcome/ListItem.js:75
+msgid "Thin "
 msgstr ""
 
-#: includes/class-bsf-custom-fonts-posttype.php:84
-msgctxt "font singular name"
-msgid "Font"
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/EditGoogleFont.js:28
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/preview/EditGooglePreviewItem.js:47
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/GoogleFont.js:33
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/preview/GFontVariation.js:38
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/preview/LFontVariation.js:36
+#: admin/dashboard/assets/src/dashboard-app/pages/welcome/ListItem.js:78
+msgid "Extra Light "
 msgstr ""
 
-#: includes/class-bsf-custom-fonts-taxonomy.php:85
-msgctxt "Admin menu name"
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/EditGoogleFont.js:31
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/preview/EditGooglePreviewItem.js:50
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/GoogleFont.js:36
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/preview/GFontVariation.js:41
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/preview/LFontVariation.js:39
+#: admin/dashboard/assets/src/dashboard-app/pages/welcome/ListItem.js:81
+msgid "Light "
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/EditGoogleFont.js:34
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/preview/EditGooglePreviewItem.js:53
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/GoogleFont.js:39
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/preview/GFontVariation.js:44
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/preview/LFontVariation.js:42
+#: admin/dashboard/assets/src/dashboard-app/pages/welcome/ListItem.js:84
+msgid "Regular "
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/EditGoogleFont.js:37
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/preview/EditGooglePreviewItem.js:56
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/GoogleFont.js:42
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/preview/GFontVariation.js:47
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/preview/LFontVariation.js:45
+#: admin/dashboard/assets/src/dashboard-app/pages/welcome/ListItem.js:87
+msgid "Medium "
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/EditGoogleFont.js:40
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/preview/EditGooglePreviewItem.js:59
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/GoogleFont.js:45
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/preview/GFontVariation.js:50
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/preview/LFontVariation.js:48
+#: admin/dashboard/assets/src/dashboard-app/pages/welcome/ListItem.js:90
+msgid "Semi Bold "
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/EditGoogleFont.js:43
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/preview/EditGooglePreviewItem.js:62
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/GoogleFont.js:48
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/preview/GFontVariation.js:53
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/preview/LFontVariation.js:51
+#: admin/dashboard/assets/src/dashboard-app/pages/welcome/ListItem.js:93
+msgid "Bold "
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/EditGoogleFont.js:46
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/preview/EditGooglePreviewItem.js:65
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/GoogleFont.js:51
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/preview/GFontVariation.js:56
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/preview/LFontVariation.js:54
+#: admin/dashboard/assets/src/dashboard-app/pages/welcome/ListItem.js:96
+msgid "Extra Bold "
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/EditGoogleFont.js:49
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/preview/EditGooglePreviewItem.js:68
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/GoogleFont.js:54
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/preview/GFontVariation.js:59
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/preview/LFontVariation.js:57
+#: admin/dashboard/assets/src/dashboard-app/pages/welcome/ListItem.js:99
+msgid "Ultra-Bold "
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/EditGoogleFont.js:101
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/GoogleFont.js:175
+msgid "Selected Variant"
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/EditGoogleFont.js:117
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/GoogleFont.js:96
+msgid "Variation Added Successfully!"
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/EditGoogleFont.js:117
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/GoogleFont.js:95
+msgid "Variation Removed Successfully!"
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/EditGoogleFont.js:117
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/GoogleFont.js:99
+msgid "Font Removed Successfully!"
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/EditLocalFont.js:36
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/LocalFont.js:31
+msgid "Select or Upload Font"
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/EditLocalFont.js:38
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/LocalFont.js:33
+msgid "Use Font"
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/EditLocalFont.js:68
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/LocalFont.js:63
+msgid "Invalid file type. Only .ttf, .otf, .woff, .woff2, .svg files are allowed."
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/EditLocalFont.js:103
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/LocalFont.js:103
+msgid "Font files chosen"
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/EditLocalFont.js:103
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/EditLocalFont.js:131
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/LocalFont.js:103
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/LocalFont.js:131
+msgid "No file chosen"
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/EditLocalFont.js:129
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/LocalFont.js:129
+msgid "Choose File"
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/EditLocalFont.js:131
+msgid "Font files:"
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/EditLocalFont.js:147
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/LocalFont.js:147
+msgid "File "
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/EditLocalFont.js:153
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/LocalFont.js:153
+msgid "Supported file types: "
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/EditLocalFont.js:162
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/LocalFont.js:162
+msgid "Font Style:"
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/EditLocalFont.js:177
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/LocalFont.js:177
+msgid "Normal"
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/EditLocalFont.js:179
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/LocalFont.js:179
+msgid "Oblique"
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/EditLocalFont.js:188
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/LocalFont.js:188
+msgid "Font Weight:"
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/EditLocalFont.js:311
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/LocalFont.js:320
+msgid "Make sure to provide valid details."
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/EditLocalFont.js:362
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/LocalFont.js:379
+msgid "Advanced Options"
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/EditLocalFont.js:379
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/LocalFont.js:396
+msgid "Font Fallback:"
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/EditLocalFont.js:396
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/LocalFont.js:413
+msgid "Separate font names with comma(,). eg."
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/EditLocalFont.js:405
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/LocalFont.js:422
+msgid "Font Display:"
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/EditLocalFont.js:419
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/LocalFont.js:436
+msgid "auto"
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/EditLocalFont.js:420
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/LocalFont.js:437
+msgid "block"
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/EditLocalFont.js:421
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/LocalFont.js:438
+msgid "swap"
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/EditLocalFont.js:422
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/LocalFont.js:439
+msgid "fallback"
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/EditLocalFont.js:423
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/LocalFont.js:440
+msgid "optional"
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/EditLocalFont.js:459
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/LocalFont.js:476
+msgid "Save Font"
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/preview/EditGooglePreviewItem.js:20
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/preview/EditGooglePreviewItem.js:25
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/preview/GFontVariation.js:11
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/preview/GFontVariation.js:16
+msgid "Add"
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/preview/EditGooglePreviewItem.js:104
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/preview/GFontVariation.js:147
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/preview/LFontVariation.js:68
+#: admin/dashboard/assets/src/dashboard-app/pages/welcome/ListItem.js:260
+msgid "How vexingly quick daft zebras jump!"
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/preview/EditGooglePreviewItem.js:132
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/preview/EditGooglePreviewItem.js:149
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/preview/EditGooglePreviewItem.js:163
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/preview/EditGooglePreviewItem.js:170
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/preview/GFontVariation.js:68
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/preview/GFontVariation.js:192
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/preview/GFontVariation.js:206
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/preview/GFontVariation.js:213
+msgid "Adding..."
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/preview/EditGooglePreviewItem.js:134
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/edit/preview/EditGooglePreviewItem.js:168
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/preview/GFontVariation.js:97
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/preview/GFontVariation.js:156
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/preview/GFontVariation.js:170
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/preview/GFontVariation.js:177
+#: admin/dashboard/assets/src/dashboard-app/pages/welcome/ListItem.js:37
+msgid "Removing..."
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/GoogleFont.js:92
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/LocalFont.js:339
+msgid "Font Added Successfully!"
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/GoogleFont.js:155
+msgid "Select Font"
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/GoogleFont.js:165
+msgid "Select a font family..."
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/LocalFont.js:131
+msgid "Chosen files:"
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/LocalFont.js:345
+msgid "Failed to add font. Please try again."
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/fonts/LocalFont.js:356
+msgid "Font Name"
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/welcome/EmptyState.js:12
+msgid "Find your fonts here"
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/welcome/EmptyState.js:15
+msgid "Once you have added fonts, come back here to find them again easily."
+msgstr ""
+
+#. translators: %d: Number of font variants.
+#: admin/dashboard/assets/src/dashboard-app/pages/welcome/ListItem.js:186
+#, js-format
+msgid "(%d variant)"
+msgid_plural "(%d variants)"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: Font name.
+#: admin/dashboard/assets/src/dashboard-app/pages/welcome/ListItem.js:197
+#, js-format
+msgid "Remove \"%s\" font?"
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/welcome/ListItem.js:206
+msgid "Cancel"
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/welcome/ListItem.js:228
+msgid "Edit"
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/welcome/Settings.js:64
+msgid "Font preloading enabled successfully."
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/welcome/Settings.js:68
+msgid "Font preloading disabled successfully."
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/welcome/Settings.js:80
+msgid "Failed to update preloading setting."
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/welcome/Settings.js:103
+msgid "Usage tracking enabled successfully."
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/welcome/Settings.js:107
+msgid "Usage tracking disabled successfully."
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/welcome/Settings.js:124
+msgid "Update failed"
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/welcome/Settings.js:137
+msgid "Global Settings"
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/welcome/Settings.js:156
+#: admin/dashboard/assets/src/dashboard-app/pages/welcome/Settings.js:168
+msgid "Preload Fonts"
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/welcome/Settings.js:174
+msgid "Preloading your font file will speed up your website."
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/welcome/Settings.js:222
+#, js-format
+msgid "Allow %s to track usage data"
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/welcome/Settings.js:234
+#, js-format
+msgid "Allow %s products to track non-sensitive usage data."
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/welcome/Settings.js:246
+msgid "Learn more"
+msgstr ""
+
+#: admin/dashboard/assets/src/dashboard-app/pages/welcome/Welcome.js:54
+msgctxt "Page title"
 msgid "Custom Fonts"
 msgstr ""
