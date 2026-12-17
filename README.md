@@ -151,6 +151,9 @@ Yes, Custom Fonts is completely free to use, without any limitation.
 
 
 ## Changelog ##
+### 2.1.20 ###
+- Fix: WOFF and WOFF2 font uploads failed with "Sorry, you are not allowed to upload this file type." on servers running PHP 8.1.12 or later.
+
 ### 2.1.19 ###
 - Improvement: Compatibility with WordPress 7.2.
 - Improvement: The font upload window now lists only font files instead of the whole media library.

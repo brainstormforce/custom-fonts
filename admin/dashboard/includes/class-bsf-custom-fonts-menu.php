@@ -436,7 +436,58 @@ class BSF_Custom_Fonts_Menu {
 			$defaults['ext']  = 'svg';
 		}
 
+		if ( 'woff' === $extension || 'woff2' === $extension ) {
+			$woff_type = $this->get_woff_mime_type( $file, $extension );
+
+			if ( $woff_type ) {
+				$defaults['type'] = $woff_type;
+				$defaults['ext']  = $extension;
+			}
+		}
+
 		return $defaults;
+	}
+
+	/**
+	 * Get the mime type to store for a real WOFF or WOFF2 file.
+	 *
+	 * On PHP 8.1.12+ fileinfo reports `font/woff` and `font/woff2`, which do not match the
+	 * types registered on `upload_mimes`, so core rejects the upload. The file content is
+	 * checked here so only real font files are accepted; anything else is left to core.
+	 *
+	 * @since x.x.x
+	 *
+	 * @param string $file      Full path to the uploaded file.
+	 * @param string $extension Lowercase file extension, `woff` or `woff2`.
+	 * @return string|false Mime type to use, or false when the file is not a WOFF font.
+	 */
+	private function get_woff_mime_type( $file, $extension ) {
+		if ( ! is_string( $file ) || '' === $file || ! is_file( $file ) || ! function_exists( 'finfo_open' ) ) {
+			return false;
+		}
+
+		$finfo = finfo_open( FILEINFO_MIME_TYPE );
+
+		if ( ! $finfo ) {
+			return false;
+		}
+
+		$real_mime = finfo_file( $finfo, $file );
+		finfo_close( $finfo );
+
+		$allowed_mimes = array(
+			'font/woff',
+			'font/woff2',
+			'application/font-woff',
+			'application/font-woff2',
+			'application/octet-stream',
+		);
+
+		if ( ! in_array( $real_mime, $allowed_mimes, true ) ) {
+			return false;
+		}
+
+		return 'woff2' === $extension ? 'font/woff2' : 'font/woff';
 	}
 
 	/**
