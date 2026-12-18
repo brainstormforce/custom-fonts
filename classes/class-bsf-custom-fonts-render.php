@@ -397,7 +397,11 @@ if ( ! class_exists( 'Bsf_Custom_Fonts_Render' ) ) :
 
 			if ( $query_posts ) {
 				foreach ( $query_posts as $key => $post_id ) {
-					$font_styles .= get_post_meta( $post_id, 'fonts-face', true );
+					$font_face = get_post_meta( $post_id, 'fonts-face', true );
+
+					if ( is_string( $font_face ) ) {
+						$font_styles .= $font_face;
+					}
 				}
 				wp_reset_postdata();
 			}
