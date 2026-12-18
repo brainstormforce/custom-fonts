@@ -431,7 +431,15 @@ if ( ! class_exists( 'Bsf_Custom_Fonts_Render' ) ) :
 				}
 
 				foreach ( explode( '@font-face', $font_face_css ) as $font_face_rule ) {
-					if ( ! preg_match_all( '/url\(\s*[\'"]?([^\'")]+)[\'"]?\s*\)/i', $font_face_rule, $matches ) ) {
+					// Read only the last `src` declaration, so a `url()` inside the font name is ignored.
+					if ( ! preg_match_all( '/\bsrc\s*:/i', $font_face_rule, $src_matches, PREG_OFFSET_CAPTURE ) ) {
+						continue;
+					}
+
+					$last_src = end( $src_matches[0] );
+					$src      = substr( $font_face_rule, $last_src[1] );
+
+					if ( ! preg_match_all( '/url\(\s*[\'"]?([^\'")]+)[\'"]?\s*\)/i', $src, $matches ) ) {
 						continue;
 					}
 
