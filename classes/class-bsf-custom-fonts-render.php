@@ -410,7 +410,7 @@ if ( ! class_exists( 'Bsf_Custom_Fonts_Render' ) ) :
 		}
 
 		/**
-		 * Get the font files to preload from the saved `@font-face` CSS: the first usable source of each rule.
+		 * Get the font files to preload from the saved `@font-face` CSS, in the format the browser picks for each rule.
 		 *
 		 * @since 2.1.20
 		 * @return array Font file URLs as keys, their format (woff2, woff, ttf or otf) as values.
@@ -435,14 +435,24 @@ if ( ! class_exists( 'Bsf_Custom_Fonts_Render' ) ) :
 						continue;
 					}
 
+					// Keep every source in the format of the first usable one: Google fonts list one file per subset.
+					$rule_format = '';
+
 					foreach ( $matches[1] as $font_url ) {
 						$font_url = trim( $font_url );
 						$path     = wp_parse_url( $font_url, PHP_URL_PATH );
 						$format   = $path ? strtolower( pathinfo( $path, PATHINFO_EXTENSION ) ) : '';
 
-						if ( in_array( $format, array( 'woff2', 'woff', 'ttf', 'otf' ), true ) ) {
+						if ( ! in_array( $format, array( 'woff2', 'woff', 'ttf', 'otf' ), true ) ) {
+							continue;
+						}
+
+						if ( '' === $rule_format ) {
+							$rule_format = $format;
+						}
+
+						if ( $format === $rule_format ) {
 							$font_files[ $font_url ] = $format;
-							break;
 						}
 					}
 				}
