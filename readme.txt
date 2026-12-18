@@ -151,6 +151,9 @@ Yes, Custom Fonts is completely free to use, without any limitation.
 
 
 == Changelog ==
+= 2.1.20 =
+- Fix: PHP warning on the front end when a font's saved data was not in the expected format.
+
 = 2.1.19 =
 - Improvement: Compatibility with WordPress 7.2.
 - Improvement: The font upload window now lists only font files instead of the whole media library.
