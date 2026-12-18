@@ -410,19 +410,66 @@ if ( ! class_exists( 'Bsf_Custom_Fonts_Render' ) ) :
 		}
 
 		/**
+		 * Get the font files to preload from the saved `@font-face` CSS: the first usable source of each rule.
+		 *
+		 * @since 2.1.20
+		 * @return array Font file URLs as keys, their format (woff2, woff, ttf or otf) as values.
+		 */
+		public function get_preload_font_files() {
+			$font_files = array();
+			$post_ids   = $this->get_existing_font_posts();
+
+			if ( empty( $post_ids ) || ! is_array( $post_ids ) ) {
+				return $font_files;
+			}
+
+			foreach ( $post_ids as $post_id ) {
+				$font_face_css = get_post_meta( $post_id, 'fonts-face', true );
+
+				if ( empty( $font_face_css ) || ! is_string( $font_face_css ) ) {
+					continue;
+				}
+
+				foreach ( explode( '@font-face', $font_face_css ) as $font_face_rule ) {
+					if ( ! preg_match_all( '/url\(\s*[\'"]?([^\'")]+)[\'"]?\s*\)/i', $font_face_rule, $matches ) ) {
+						continue;
+					}
+
+					foreach ( $matches[1] as $font_url ) {
+						$font_url = trim( $font_url );
+						$path     = wp_parse_url( $font_url, PHP_URL_PATH );
+						$format   = $path ? strtolower( pathinfo( $path, PATHINFO_EXTENSION ) ) : '';
+
+						if ( in_array( $format, array( 'woff2', 'woff', 'ttf', 'otf' ), true ) ) {
+							$font_files[ $font_url ] = $format;
+							break;
+						}
+					}
+				}
+			}
+
+			return $font_files;
+		}
+
+		/**
 		 * Enqueue Styles for frontend for preloading.
 		 *
-		 * @since x.x.x
+		 * @since 2.1.0
 		 */
 		public function preload_styles() {
-			$font_urls = get_option( 'bcf_font_urls', array() );
-
-			if ( true === (bool) get_option( 'bcf_preloading_fonts', false ) && ! empty( $font_urls ) ) {
-				$font_format = apply_filters( 'bcf_preloading_fonts_format', 'woff2' );
-				foreach ( $font_urls as $key => $local_url ) {
-					if ( $local_url ) {
-						echo '<link rel="preload" href="' . esc_url( $local_url ) . '" as="font" type="font/' . esc_attr( $font_format ) . '" crossorigin>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Preparing HTML link tag.
-					}
+			if ( true === (bool) get_option( 'bcf_preloading_fonts', false ) ) {
+				foreach ( $this->get_preload_font_files() as $font_url => $font_format ) {
+					/**
+					 * Filters the format used in the `type` attribute of a font preload tag.
+					 *
+					 * @since 2.1.0
+					 * @since 2.1.20 Added the `$font_url` parameter; the default format now comes from the file extension.
+					 *
+					 * @param string $font_format Format detected from the file extension: woff2, woff, ttf or otf.
+					 * @param string $font_url    URL of the font file being preloaded.
+					 */
+					$font_format = apply_filters( 'bcf_preloading_fonts_format', $font_format, $font_url );
+					echo '<link rel="preload" href="' . esc_url( $font_url ) . '" as="font" type="font/' . esc_attr( $font_format ) . '" crossorigin>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Preparing HTML link tag.
 				}
 			}
 
