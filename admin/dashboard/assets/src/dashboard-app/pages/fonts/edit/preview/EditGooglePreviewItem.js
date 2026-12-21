@@ -232,8 +232,10 @@ const EditGooglePreviewItem = ( { fontId, fontName, onFontUpdated } ) => {
 		});
 		setVariationToggleStyle( newStyle );
 
-		document.getElementById('gfont-edit-variation-data').innerHTML = "";
-		document.getElementById('gfont-edit-variation-data').innerHTML = JSON.stringify( editFontData );
+		// Use textContent, not innerHTML: the font data is attacker-influenced and
+		// JSON.stringify leaves angle brackets intact, so innerHTML would parse a
+		// crafted font_name as HTML and run it in the admin session.
+		document.getElementById('gfont-edit-variation-data').textContent = JSON.stringify( editFontData );
 
 		dispatch( { type: 'SET_EDIT_FONT', payload: editFontData } );
 	}, [editFontData] );
