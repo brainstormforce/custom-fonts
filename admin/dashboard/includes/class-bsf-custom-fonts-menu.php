@@ -106,10 +106,16 @@ class BSF_Custom_Fonts_Menu {
 		$mimes['woff']  = 'application/x-font-woff';
 		$mimes['woff2'] = 'application/x-font-woff2';
 		$mimes['ttf']   = 'application/x-font-ttf';
-		// Allow SVG with additional sanitization.
-		$mimes['svg'] = 'image/svg+xml';
-		$mimes['eot'] = 'application/vnd.ms-fontobject';
-		$mimes['otf'] = 'font/otf';
+		$mimes['eot']   = 'application/vnd.ms-fontobject';
+		$mimes['otf']   = 'font/otf';
+
+		// SVG is script-capable even after sanitization, so only allow it for
+		// users who manage the site (the same capability the Custom Fonts screen
+		// requires). Lower roles with `upload_files` must not be able to store
+		// SVGs through the media library.
+		if ( current_user_can( 'edit_theme_options' ) ) {
+			$mimes['svg'] = 'image/svg+xml';
+		}
 
 		return $mimes;
 	}
@@ -358,12 +364,29 @@ class BSF_Custom_Fonts_Menu {
 				}
 
 				$attr_value = $current_element->attributes->item( $i )->value;
-				if ( ! empty( $attr_value ) &&
-					( preg_match( '/^((https?|ftp|file):)?\/\//i', $attr_value ) ||
-					preg_match( '/base64|data|(?:java)?script|alert\(|window\.|document/i', $attr_value ) ) ) {
+
+				// Browsers ignore whitespace and control characters inside a URL
+				// scheme, so a keyword can be split with tabs or newlines
+				// (for example "javascr&#9;ipt:") to slip past the match below.
+				// DOMDocument has already decoded character references to their
+				// literal characters, so strip every control/whitespace character
+				// before testing the value.
+				$normalized_value = preg_replace( '/[\x00-\x20]+/', '', (string) $attr_value );
+
+				if ( ! empty( $normalized_value ) &&
+					( preg_match( '/^((https?|ftp|file):)?\/\//i', $normalized_value ) ||
+					preg_match( '/base64|data|(?:java|vb)?script|alert\(|window\.|document/i', $normalized_value ) ) ) {
 					$current_element->removeAttribute( $attr_name );
 					continue;
 				}
+			}
+
+			// Strip href unless it is a local fragment reference.
+			// `a` and other elements allow `href`, so an unrestricted scheme here
+			// (javascript:, data:) would be a script sink; mirror the xlink:href rule.
+			$href = $current_element->getAttribute( 'href' );
+			if ( '' !== $href && 0 !== strpos( preg_replace( '/[\x00-\x20]+/', '', $href ), '#' ) ) {
+				$current_element->removeAttribute( 'href' );
 			}
 
 			// Strip xlink:href.

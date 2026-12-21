@@ -151,6 +151,10 @@ Yes, Custom Fonts is completely free to use, without any limitation.
 
 
 == Changelog ==
+= 2.1.20 =
+- Security Fix: Prevented a stored XSS where a low-privileged user could save script inside font data that ran when an administrator opened the font to edit it. (Props to CleanTalk)
+- Security Fix: Hardened SVG uploads to block a sanitizer bypass using obfuscated JavaScript links and limited SVG uploads to administrators. (Props to CleanTalk)
+
 = 2.1.19 =
 - Improvement: Compatibility with WordPress 7.2.
 - Improvement: The font upload window now lists only font files instead of the whole media library.

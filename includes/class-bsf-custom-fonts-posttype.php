@@ -70,6 +70,7 @@ if ( ! class_exists( 'BSF_Custom_Fonts_Posttype' ) ) :
 		 */
 		public function __construct() {
 			add_action( 'init', array( $this, 'bsf_custom_fonts_post_type' ) );
+			add_action( 'init', array( $this, 'register_fonts_post_meta' ) );
 		}
 
 		/**
@@ -106,10 +107,62 @@ if ( ! class_exists( 'BSF_Custom_Fonts_Posttype' ) ) :
 				'has_archive'         => false,  // it shouldn't have archive page.
 				'rewrite'             => false,  // it shouldn't have rewrite rules.
 				'supports'            => array( 'title' ),
-				'capability_type'     => 'post',
+				/**
+				 * Managing fonts is a theme-level task, so every capability for this
+				 * post type is mapped to `edit_theme_options`. Without this, the default
+				 * `post` capability_type let any Author publish font posts and store the
+				 * unprotected `font-type` / `fonts-data` meta through the core add-meta
+				 * endpoint, which fed an admin-side stored XSS.
+				 *
+				 * @since x.x.x
+				 */
+				'capability_type'     => array( 'bsf_custom_font', 'bsf_custom_fonts' ),
+				'map_meta_cap'        => true,
+				'capabilities'        => array(
+					'edit_post'           => 'edit_theme_options',
+					'read_post'           => 'edit_theme_options',
+					'delete_post'         => 'edit_theme_options',
+					'edit_posts'          => 'edit_theme_options',
+					'edit_others_posts'   => 'edit_theme_options',
+					'delete_posts'        => 'edit_theme_options',
+					'delete_others_posts' => 'edit_theme_options',
+					'publish_posts'       => 'edit_theme_options',
+					'read_private_posts'  => 'edit_theme_options',
+					'create_posts'        => 'edit_theme_options',
+				),
 			);
 
 			register_post_type( BSF_CUSTOM_FONTS_POST_TYPE, $args );
+		}
+
+		/**
+		 * Register the font meta keys as protected.
+		 *
+		 * `font-type` and `fonts-data` were storable through the core add-meta
+		 * endpoint because they carry no leading underscore. Registering an
+		 * `auth_callback` that requires `edit_theme_options` closes any meta
+		 * write path (REST, add-meta) for lower-privileged users, in addition to
+		 * the capability mapping on the post type itself.
+		 *
+		 * @since x.x.x
+		 * @return void
+		 */
+		public function register_fonts_post_meta() {
+
+			$auth_callback = function () {
+				return current_user_can( 'edit_theme_options' );
+			};
+
+			$meta_args = array(
+				'object_subtype' => BSF_CUSTOM_FONTS_POST_TYPE,
+				'single'         => true,
+				'show_in_rest'   => false,
+				'auth_callback'  => $auth_callback,
+			);
+
+			register_post_meta( BSF_CUSTOM_FONTS_POST_TYPE, 'font-type', $meta_args );
+			register_post_meta( BSF_CUSTOM_FONTS_POST_TYPE, 'fonts-data', $meta_args );
+			register_post_meta( BSF_CUSTOM_FONTS_POST_TYPE, 'fonts-face', $meta_args );
 		}
 
 		/**
