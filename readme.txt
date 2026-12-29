@@ -151,6 +151,9 @@ Yes, Custom Fonts is completely free to use, without any limitation.
 
 
 == Changelog ==
+= 2.1.20 =
+- Fix: PHP warnings and a possible fatal error in the Astra, Elementor and Spectra font lists when a saved custom font had incomplete or malformed data.
+
 = 2.1.19 =
 - Improvement: Compatibility with WordPress 7.2.
 - Improvement: The font upload window now lists only font files instead of the whole media library.
