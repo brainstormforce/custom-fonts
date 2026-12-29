@@ -290,7 +290,12 @@ if ( ! class_exists( 'Bsf_Custom_Fonts_Render' ) ) :
 		private function get_font_post_data( $post_id ) {
 			$font_data = get_post_meta( $post_id, 'fonts-data', true );
 
-			if ( ! is_array( $font_data ) || empty( $font_data['font_name'] ) || ! is_string( $font_data['font_name'] ) ) {
+			if ( ! is_array( $font_data ) || ! isset( $font_data['font_name'] ) ) {
+				return false;
+			}
+
+			// The name is used as an array key, so it has to be a non-empty string or number.
+			if ( ( ! is_string( $font_data['font_name'] ) && ! is_numeric( $font_data['font_name'] ) ) || '' === (string) $font_data['font_name'] ) {
 				return false;
 			}
 
@@ -469,7 +474,7 @@ if ( ! class_exists( 'Bsf_Custom_Fonts_Render' ) ) :
 				if ( false !== $font_data && 'google' !== $font_type ) {
 					$custom_fonts_weights = array();
 					foreach ( $font_data['variations'] as $var_key => $var_data ) {
-						if ( is_array( $var_data ) && ! empty( $var_data['font_weight'] ) ) {
+						if ( is_array( $var_data ) && ! empty( $var_data['font_weight'] ) && is_scalar( $var_data['font_weight'] ) ) {
 							array_push( $custom_fonts_weights, $var_data['font_weight'] );
 						}
 					}
@@ -500,7 +505,7 @@ if ( ! class_exists( 'Bsf_Custom_Fonts_Render' ) ) :
 				if ( false !== $font_data && 'google' !== $font_type ) {
 					$custom_fonts_weights = array( 'Default' );
 					foreach ( $font_data['variations'] as $var_key => $var_data ) {
-						if ( is_array( $var_data ) && ! empty( $var_data['font_weight'] ) ) {
+						if ( is_array( $var_data ) && isset( $var_data['font_weight'] ) && is_scalar( $var_data['font_weight'] ) ) {
 							array_push( $custom_fonts_weights, $var_data['font_weight'] );
 						}
 					}
