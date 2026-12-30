@@ -177,6 +177,42 @@ function bcf_sanitize_text_field_recursive( $data ) {
 }
 
 /**
+ * Check that the saved font data is usable.
+ *
+ * @param mixed $font_data Value of the 'fonts-data' post meta.
+ *
+ * @return bool
+ * @since x.x.x
+ */
+function bcf_is_valid_font_data( $font_data ) {
+	return is_array( $font_data ) && ! empty( $font_data['font_name'] ) && is_string( $font_data['font_name'] );
+}
+
+/**
+ * Remove characters that could end a declaration or rule from a value written into @font-face.
+ *
+ * @param mixed $value        Value to clean.
+ * @param bool  $strip_quotes Also remove quotes, for values that are wrapped in quotes.
+ *
+ * @return string
+ * @since x.x.x
+ */
+function bcf_sanitize_font_face_value( $value, $strip_quotes = false ) {
+	if ( ! is_scalar( $value ) ) {
+		return '';
+	}
+
+	$value = wp_strip_all_tags( (string) $value );
+	$value = preg_replace( '/[{};<>\\\\\x00-\x1F]/', '', $value );
+
+	if ( $strip_quotes ) {
+		$value = str_replace( array( "'", '"' ), '', $value );
+	}
+
+	return trim( $value );
+}
+
+/**
  * Get font source as per the asked type.
  *
  * @param string $font_type Font type.
@@ -277,11 +313,11 @@ function bcf_prepare_gfont_face_css( $font_family, $font_data, $variation_data )
 	}
 
 	$font_face  = '@font-face {' . PHP_EOL;
-	$font_face .= "\tfont-family: '" . $font_family . "';" . PHP_EOL;
-	$font_face .= ! empty( $variation_data['font_style'] ) ? "\tfont-style: " . $variation_data['font_style'] . ';' . PHP_EOL : '';
-	$font_face .= ! empty( $variation_data['font_weight'] ) ? "\tfont-weight: " . $variation_data['font_weight'] . ';' . PHP_EOL : '';
-	$font_face .= ! empty( $font_data['font_display'] ) ? "\tfont-display: " . $font_data['font_display'] . ';' . PHP_EOL : '';
-	$font_face .= ! empty( $font_data['font_fallback'] ) ? "\tfont-fallback: " . $font_data['font_fallback'] . ';' . PHP_EOL : '';
+	$font_face .= "\tfont-family: '" . bcf_sanitize_font_face_value( $font_family, true ) . "';" . PHP_EOL;
+	$font_face .= ! empty( $variation_data['font_style'] ) ? "\tfont-style: " . bcf_sanitize_font_face_value( $variation_data['font_style'] ) . ';' . PHP_EOL : '';
+	$font_face .= ! empty( $variation_data['font_weight'] ) ? "\tfont-weight: " . bcf_sanitize_font_face_value( $variation_data['font_weight'] ) . ';' . PHP_EOL : '';
+	$font_face .= ! empty( $font_data['font_display'] ) ? "\tfont-display: " . bcf_sanitize_font_face_value( $font_data['font_display'] ) . ';' . PHP_EOL : '';
+	$font_face .= ! empty( $font_data['font_fallback'] ) ? "\tfont-fallback: " . bcf_sanitize_font_face_value( $font_data['font_fallback'] ) . ';' . PHP_EOL : '';
 
 	if ( empty( $font_urls ) ) {
 		$font_face .= '}';
@@ -306,11 +342,11 @@ function bcf_prepare_gfont_face_css( $font_family, $font_data, $variation_data )
 function bcf_prepare_lfont_face_css( $font_family, $font_data, $variation_data ) {
 	$src        = array();
 	$font_face  = '@font-face {' . PHP_EOL;
-	$font_face .= "\tfont-family: '" . $font_family . "';" . PHP_EOL;
-	$font_face .= ! empty( $variation_data['font_style'] ) ? "\tfont-style: " . $variation_data['font_style'] . ';' . PHP_EOL : '';
-	$font_face .= ! empty( $variation_data['font_weight'] ) ? "\tfont-weight: " . $variation_data['font_weight'] . ';' . PHP_EOL : '';
-	$font_face .= ! empty( $font_data['font_display'] ) ? "\tfont-display: " . $font_data['font_display'] . ';' . PHP_EOL : '';
-	$font_face .= ! empty( $font_data['font_fallback'] ) ? "\tfont-fallback: " . $font_data['font_fallback'] . ';' . PHP_EOL : '';
+	$font_face .= "\tfont-family: '" . bcf_sanitize_font_face_value( $font_family, true ) . "';" . PHP_EOL;
+	$font_face .= ! empty( $variation_data['font_style'] ) ? "\tfont-style: " . bcf_sanitize_font_face_value( $variation_data['font_style'] ) . ';' . PHP_EOL : '';
+	$font_face .= ! empty( $variation_data['font_weight'] ) ? "\tfont-weight: " . bcf_sanitize_font_face_value( $variation_data['font_weight'] ) . ';' . PHP_EOL : '';
+	$font_face .= ! empty( $font_data['font_display'] ) ? "\tfont-display: " . bcf_sanitize_font_face_value( $font_data['font_display'] ) . ';' . PHP_EOL : '';
+	$font_face .= ! empty( $font_data['font_fallback'] ) ? "\tfont-fallback: " . bcf_sanitize_font_face_value( $font_data['font_fallback'] ) . ';' . PHP_EOL : '';
 
 	$variation_urls = $variation_data['font_url'];
 	if ( empty( $variation_urls ) ) {

@@ -59,6 +59,11 @@ require_once BSF_CUSTOM_FONTS_DIR . '/includes/class-bcf-filesystem.php';
  */
 require_once BSF_CUSTOM_FONTS_DIR . '/includes/class-bcf-google-fonts-compatibility.php';
 
+/**
+ * Font post type, registered on every request so its capabilities apply outside wp-admin too.
+ */
+require_once BSF_CUSTOM_FONTS_DIR . 'includes/class-bsf-custom-fonts-posttype.php';
+
 if ( is_admin() ) {
 
 	/**

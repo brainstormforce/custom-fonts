@@ -96,17 +96,34 @@ if ( ! class_exists( 'BSF_Custom_Fonts_Posttype' ) ) :
 				'labels'              => $labels,
 				'show_in_menu'        => false,
 				'public'              => false, // it's not public, not own permalink.
-				'publicly_queryable'  => true,  // you should be able to query it.
-				'show_ui'             => true,
-				'query_var'           => true,
+				'publicly_queryable'  => false,
+				'show_ui'             => false, // Fonts are managed from the plugin dashboard only.
+				'query_var'           => false,
 				'can_export'          => true,
 				'show_in_admin_bar'   => false,
 				'exclude_from_search' => true,
-				'show_in_rest'        => true,
+				'show_in_rest'        => false,
 				'has_archive'         => false,  // it shouldn't have archive page.
 				'rewrite'             => false,  // it shouldn't have rewrite rules.
 				'supports'            => array( 'title' ),
-				'capability_type'     => 'post',
+				'map_meta_cap'        => false,
+				// Fonts are site-wide, so every post capability needs the same access as the plugin dashboard.
+				'capabilities'        => array(
+					'edit_post'              => self::$capability,
+					'read_post'              => self::$capability,
+					'delete_post'            => self::$capability,
+					'edit_posts'             => self::$capability,
+					'edit_others_posts'      => self::$capability,
+					'edit_private_posts'     => self::$capability,
+					'edit_published_posts'   => self::$capability,
+					'delete_posts'           => self::$capability,
+					'delete_others_posts'    => self::$capability,
+					'delete_private_posts'   => self::$capability,
+					'delete_published_posts' => self::$capability,
+					'publish_posts'          => self::$capability,
+					'read_private_posts'     => self::$capability,
+					'create_posts'           => self::$capability,
+				),
 			);
 
 			register_post_type( BSF_CUSTOM_FONTS_POST_TYPE, $args );
