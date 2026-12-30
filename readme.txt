@@ -152,7 +152,7 @@ Yes, Custom Fonts is completely free to use, without any limitation.
 
 == Changelog ==
 = 2.1.20 =
-- Security Fix: Restricted managing fonts to administrators and hardened the font CSS output.
+- Security Fix: Restricted managing fonts to administrators and hardened the font CSS output. (Props to Oussama)
 
 = 2.1.19 =
 - Improvement: Compatibility with WordPress 7.2.
