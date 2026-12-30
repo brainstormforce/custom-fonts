@@ -59,9 +59,6 @@ class BSF_Custom_Font_Admin_Loader {
 	 * @since 2.0.0
 	 */
 	public function includes() {
-		/** Post type registration */
-		require_once BSF_CUSTOM_FONTS_DIR . '/includes/class-bsf-custom-fonts-posttype.php'; // phpcs:ignore WPThemeReview.CoreFunctionality.FileInclude.FileIncludeFound -- Not a template file so loading in a normal way.
-
 		/* Ajax init */
 		require_once BSF_CUSTOM_FONTS_ADMIN_DIR . '/includes/class-bsf-custom-fonts-admin-ajax.php'; // phpcs:ignore WPThemeReview.CoreFunctionality.FileInclude.FileIncludeFound -- Not a template file so loading in a normal way.
 
