@@ -185,14 +185,15 @@ function bcf_sanitize_text_field_recursive( $data ) {
  * @since x.x.x
  */
 function bcf_is_valid_font_data( $font_data ) {
-	return is_array( $font_data ) && ! empty( $font_data['font_name'] ) && is_string( $font_data['font_name'] );
+	// Fonts migrated from the old taxonomy can have a numeric name stored as an integer.
+	return is_array( $font_data ) && isset( $font_data['font_name'] ) && is_scalar( $font_data['font_name'] ) && '' !== trim( (string) $font_data['font_name'] );
 }
 
 /**
  * Remove characters that could end a declaration or rule from a value written into @font-face.
  *
  * @param mixed $value        Value to clean.
- * @param bool  $strip_quotes Also remove quotes, for values that are wrapped in quotes.
+ * @param bool  $strip_quotes True for a value that is wrapped in quotes, such as the font family.
  *
  * @return string
  * @since x.x.x
@@ -206,6 +207,19 @@ function bcf_sanitize_font_face_value( $value, $strip_quotes = false ) {
 	$value = preg_replace( '/[{};<>\\\\\x00-\x1F]/', '', $value );
 
 	if ( $strip_quotes ) {
+		// The value sits inside quotes, where only a quote can end it.
+		return trim( str_replace( array( "'", '"' ), '', $value ) );
+	}
+
+	// Unquoted values: comment markers and brackets could swallow the rules that follow.
+	$value = str_replace( array( '(', ')', '[', ']' ), '', $value );
+	do {
+		$before = $value;
+		$value  = str_replace( array( '/*', '*/' ), '', $value );
+	} while ( $before !== $value );
+
+	// An unmatched quote would do the same, so quotes are only kept in pairs.
+	if ( 0 !== substr_count( $value, "'" ) % 2 || 0 !== substr_count( $value, '"' ) % 2 ) {
 		$value = str_replace( array( "'", '"' ), '', $value );
 	}
 
