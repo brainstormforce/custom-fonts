@@ -480,7 +480,16 @@ if ( ! class_exists( 'Bsf_Custom_Fonts_Render' ) ) :
 		 */
 		public function preload_styles() {
 			if ( true === (bool) get_option( 'bcf_preloading_fonts', false ) ) {
-				foreach ( $this->get_preload_font_files() as $font_url => $font_format ) {
+				/**
+				 * Filters the font files to preload.
+				 *
+				 * @since 2.1.20
+				 *
+				 * @param array $font_files Font file URLs as keys, their format (woff2, woff, ttf or otf) as values.
+				 */
+				$font_files = apply_filters( 'bcf_preload_font_files', $this->get_preload_font_files() );
+
+				foreach ( (array) $font_files as $font_url => $font_format ) {
 					/**
 					 * Filters the format used in the `type` attribute of a font preload tag.
 					 *
