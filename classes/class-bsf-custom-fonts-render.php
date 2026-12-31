@@ -279,6 +279,34 @@ if ( ! class_exists( 'Bsf_Custom_Fonts_Render' ) ) :
 		}
 
 		/**
+		 * Get the saved data of a font post, only when it is safe to use.
+		 *
+		 * Stored font data can be incomplete or malformed, for example after an interrupted save.
+		 *
+		 * @since x.x.x
+		 * @param int $post_id Font post ID.
+		 * @return array|false Font data with a `variations` array, false when the data is not usable.
+		 */
+		private function get_font_post_data( $post_id ) {
+			$font_data = get_post_meta( $post_id, 'fonts-data', true );
+
+			if ( ! is_array( $font_data ) || ! isset( $font_data['font_name'] ) ) {
+				return false;
+			}
+
+			// The name is used as an array key, so it has to be a non-empty string or number.
+			if ( ( ! is_string( $font_data['font_name'] ) && ! is_numeric( $font_data['font_name'] ) ) || '' === (string) $font_data['font_name'] ) {
+				return false;
+			}
+
+			if ( empty( $font_data['variations'] ) || ! is_array( $font_data['variations'] ) ) {
+				$font_data['variations'] = array();
+			}
+
+			return $font_data;
+		}
+
+		/**
 		 * Add Custom Font group to elementor font list.
 		 *
 		 * Group name "Custom" is added as the first element in the array.
@@ -306,7 +334,7 @@ if ( ! class_exists( 'Bsf_Custom_Fonts_Render' ) ) :
 			$custom_fonts = Bsf_Custom_Fonts_Taxonomy::get_fonts();
 			if ( ! empty( $custom_fonts ) ) {
 				foreach ( $custom_fonts as $key => $value ) {
-					if ( $value['font_fallback'] ) {
+					if ( is_array( $value ) && ! empty( $value['font_fallback'] ) && is_string( $value['font_fallback'] ) ) {
 						$font_key = "'" . $key . "'" . ', ' . $value['font_fallback'];
 					} else {
 						$font_key = "'" . $key . "'";
@@ -331,9 +359,9 @@ if ( ! class_exists( 'Bsf_Custom_Fonts_Render' ) ) :
 
 			if ( ! empty( $all_fonts ) ) {
 				foreach ( $all_fonts as $key => $post_id ) {
-					$font_data = get_post_meta( $post_id, 'fonts-data', true );
+					$font_data = $this->get_font_post_data( $post_id );
 					$font_type = get_post_meta( $post_id, 'font-type', true );
-					if ( 'google' !== $font_type ) {
+					if ( false !== $font_data && 'google' !== $font_type ) {
 						$fonts[ $font_data['font_name'] ] = self::$font_base;
 					}
 				}
@@ -445,19 +473,17 @@ if ( ! class_exists( 'Bsf_Custom_Fonts_Render' ) ) :
 			$query_posts = $this->get_existing_font_posts();
 
 			foreach ( $query_posts as $key => $post_id ) {
-				$font_data = get_post_meta( $post_id, 'fonts-data', true );
+				$font_data = $this->get_font_post_data( $post_id );
 				$font_type = get_post_meta( $post_id, 'font-type', true );
-				if ( 'google' !== $font_type ) {
+				if ( false !== $font_data && 'google' !== $font_type ) {
 					$custom_fonts_weights = array();
-					if ( ! empty( $font_data['variations'] ) ) {
-						foreach ( $font_data['variations'] as $var_key => $var_data ) {
-							if ( ! empty( $var_data['font_weight'] ) ) {
-								array_push( $custom_fonts_weights, $var_data['font_weight'] );
-							}
+					foreach ( $font_data['variations'] as $var_key => $var_data ) {
+						if ( is_array( $var_data ) && ! empty( $var_data['font_weight'] ) && is_scalar( $var_data['font_weight'] ) ) {
+							array_push( $custom_fonts_weights, $var_data['font_weight'] );
 						}
 					}
 					$fonts_arr[ $font_data['font_name'] ] = array(
-						'fallback' => $font_data['font_fallback'] ? $font_data['font_fallback'] : 'Helvetica, Arial, sans-serif',
+						'fallback' => ! empty( $font_data['font_fallback'] ) && is_string( $font_data['font_fallback'] ) ? $font_data['font_fallback'] : 'Helvetica, Arial, sans-serif',
 						'weights'  => $custom_fonts_weights,
 					);
 				}
@@ -478,12 +504,12 @@ if ( ! class_exists( 'Bsf_Custom_Fonts_Render' ) ) :
 			$query_posts = $this->get_existing_font_posts();
 
 			foreach ( $query_posts as $key => $post_id ) {
-				$font_data = get_post_meta( $post_id, 'fonts-data', true );
+				$font_data = $this->get_font_post_data( $post_id );
 				$font_type = get_post_meta( $post_id, 'font-type', true );
-				if ( 'google' !== $font_type ) {
+				if ( false !== $font_data && 'google' !== $font_type ) {
 					$custom_fonts_weights = array( 'Default' );
-					if ( ! empty( $font_data['variations'] ) ) {
-						foreach ( $font_data['variations'] as $var_key => $var_data ) {
+					foreach ( $font_data['variations'] as $var_key => $var_data ) {
+						if ( is_array( $var_data ) && isset( $var_data['font_weight'] ) && is_scalar( $var_data['font_weight'] ) ) {
 							array_push( $custom_fonts_weights, $var_data['font_weight'] );
 						}
 					}
