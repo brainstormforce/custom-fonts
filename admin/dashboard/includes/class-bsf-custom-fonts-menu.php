@@ -76,7 +76,7 @@ class BSF_Custom_Fonts_Menu {
 		add_action( 'admin_init', array( $this, 'settings_admin_scripts' ) );
 
 		add_filter( 'upload_mimes', array( $this, 'add_fonts_to_allowed_mimes' ) );
-		add_filter( 'wp_check_filetype_and_ext', array( $this, 'update_mime_types' ), 10, 3 );
+		add_filter( 'wp_check_filetype_and_ext', array( $this, 'update_mime_types' ), 10, 4 );
 	}
 
 	/**
@@ -409,18 +409,17 @@ class BSF_Custom_Fonts_Menu {
 	 *                                          $file being in a tmp directory).
 	 * @return Array File data array containing 'ext', 'type', and
 	 */
-	public function update_mime_types( $defaults, $file, $filename ) {
+	public function update_mime_types( $defaults, $file, $filename, $mimes = null ) {
 		// Lowercase the extension: core accepts uploads case-insensitively (.SVG, .SvG).
 		$extension = strtolower( pathinfo( $filename, PATHINFO_EXTENSION ) );
 
-		if ( 'ttf' === $extension ) {
-			$defaults['type'] = 'application/x-font-ttf';
-			$defaults['ext']  = 'ttf';
-		}
+		if ( 'ttf' === $extension || 'otf' === $extension ) {
+			if ( ! $this->is_allowed_font_upload( $file, $filename, $extension, $mimes ) ) {
+				return $defaults;
+			}
 
-		if ( 'otf' === $extension ) {
-			$defaults['type'] = 'application/x-font-otf';
-			$defaults['ext']  = 'otf';
+			$defaults['type'] = 'ttf' === $extension ? 'application/x-font-ttf' : 'application/x-font-otf';
+			$defaults['ext']  = $extension;
 		}
 
 		if ( 'svg' === $extension ) {
@@ -437,6 +436,63 @@ class BSF_Custom_Fonts_Menu {
 		}
 
 		return $defaults;
+	}
+
+	/**
+	 * Verify that a TTF or OTF upload is allowed by MIME rules and has matching font content.
+	 *
+	 * @param string     $file      Full path to the uploaded file.
+	 * @param string     $filename  Original uploaded filename.
+	 * @param string     $extension Lowercased extension ('ttf' or 'otf').
+	 * @param array|null $mimes     Allowed MIME types for this upload.
+	 * @return bool
+	 */
+	private function is_allowed_font_upload( $file, $filename, $extension, $mimes = null ) {
+		$checked = wp_check_filetype( $filename, $mimes );
+		if ( empty( $checked['ext'] ) || $extension !== strtolower( $checked['ext'] ) ) {
+			return false;
+		}
+
+		if ( ! is_string( $file ) || '' === $file || ! is_readable( $file ) ) {
+			return false;
+		}
+
+		$detected = '';
+		if ( function_exists( 'finfo_open' ) ) {
+			$finfo = finfo_open( FILEINFO_MIME_TYPE );
+			if ( false !== $finfo ) {
+				$detected = (string) finfo_file( $finfo, $file );
+				finfo_close( $finfo );
+			}
+		} elseif ( function_exists( 'mime_content_type' ) ) {
+			$detected = (string) mime_content_type( $file );
+		}
+
+		$allowed_types = 'ttf' === $extension
+			? array( 'font/ttf', 'font/sfnt', 'application/x-font-ttf', 'application/x-font-truetype', 'application/font-sfnt' )
+			: array( 'font/otf', 'font/sfnt', 'application/x-font-otf', 'application/x-font-opentype', 'application/vnd.ms-opentype', 'application/font-sfnt' );
+
+		if ( in_array( strtolower( $detected ), $allowed_types, true ) ) {
+			return true;
+		}
+
+		// Some PHP/libmagic builds report valid SFNT fonts as application/octet-stream (or empty).
+		if ( '' === $detected || 'application/octet-stream' === strtolower( $detected ) ) {
+			$handle = fopen( $file, 'rb' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen
+			if ( false === $handle ) {
+				return false;
+			}
+			$magic = fread( $handle, 4 ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fread
+			fclose( $handle ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
+
+			$valid_magic = 'ttf' === $extension
+				? array( "\x00\x01\x00\x00", 'true', 'typ1' )
+				: array( 'OTTO', "\x00\x01\x00\x00" );
+
+			return in_array( $magic, $valid_magic, true );
+		}
+
+		return false;
 	}
 
 	/**
