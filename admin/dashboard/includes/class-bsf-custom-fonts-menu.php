@@ -76,7 +76,7 @@ class BSF_Custom_Fonts_Menu {
 		add_action( 'admin_init', array( $this, 'settings_admin_scripts' ) );
 
 		add_filter( 'upload_mimes', array( $this, 'add_fonts_to_allowed_mimes' ) );
-		add_filter( 'wp_check_filetype_and_ext', array( $this, 'update_mime_types' ), 10, 3 );
+		add_filter( 'wp_check_filetype_and_ext', array( $this, 'update_mime_types' ), 10, 4 );
 	}
 
 	/**
@@ -407,9 +407,10 @@ class BSF_Custom_Fonts_Menu {
 	 * @param string $file                      Full path to the file.
 	 * @param string $filename                  The name of the file (may differ from $file due to
 	 *                                          $file being in a tmp directory).
+	 * @param array  $mimes                     Mime types allowed for this upload, or null for the site defaults.
 	 * @return Array File data array containing 'ext', 'type', and
 	 */
-	public function update_mime_types( $defaults, $file, $filename ) {
+	public function update_mime_types( $defaults, $file, $filename, $mimes = null ) {
 		// Lowercase the extension: core accepts uploads case-insensitively (.SVG, .SvG).
 		$extension = strtolower( pathinfo( $filename, PATHINFO_EXTENSION ) );
 
@@ -437,7 +438,9 @@ class BSF_Custom_Fonts_Menu {
 		}
 
 		if ( 'woff' === $extension || 'woff2' === $extension ) {
-			$woff_type = $this->get_woff_mime_type( $file, $extension );
+			// Leave core's result alone when this upload does not allow the extension, e.g. an image-only form.
+			$allowed   = wp_check_filetype( $filename, $mimes );
+			$woff_type = $allowed['ext'] ? $this->get_woff_mime_type( $file, $extension ) : false;
 
 			if ( $woff_type ) {
 				$defaults['type'] = $woff_type;
