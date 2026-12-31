@@ -154,6 +154,7 @@ Yes, Custom Fonts is completely free to use, without any limitation.
 = 2.1.20 =
 - Fix: Preload Fonts kept preloading deleted or replaced font files, which returned 404 errors, and did not preload newly added fonts.
 - Fix: Preloaded TTF, WOFF and OTF fonts were labelled as WOFF2.
+- Fix: PHP warning on the front end when a font's saved data was not in the expected format.
 
 = 2.1.19 =
 - Improvement: Compatibility with WordPress 7.2.
