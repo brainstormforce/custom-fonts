@@ -171,7 +171,6 @@ if ( ! class_exists( 'BCF_Google_Fonts_Compatibility' ) ) {
 		 */
 		public function update_fse_theme_json() {
 
-			$font_srcs = array();
 			$all_fonts = Bsf_Custom_Fonts_Render::get_instance()->get_existing_font_posts();
 
 			if ( empty( $all_fonts ) || ! is_array( $all_fonts ) ) {
@@ -199,7 +198,6 @@ if ( ! class_exists( 'BCF_Google_Fonts_Compatibility' ) ) {
 								$local
 							);
 							$final_font_files[ $remote ] = $font_url;
-							$font_srcs[]                 = $font_url;
 						}
 
 						$final_font_files_flat = array_reduce(
@@ -223,8 +221,6 @@ if ( ! class_exists( 'BCF_Google_Fonts_Compatibility' ) ) {
 					$this->add_or_update_theme_font_faces( $font_family, $font_slug, $new_font_faces );
 				}
 			}
-
-			update_option( 'bcf_font_urls', $font_srcs );
 		}
 
 		/**

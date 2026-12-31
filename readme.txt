@@ -152,6 +152,9 @@ Yes, Custom Fonts is completely free to use, without any limitation.
 
 == Changelog ==
 = 2.1.20 =
+- Improvement: New `bcf_preload_font_files` filter to change which font files are preloaded.
+- Fix: Preload Fonts kept preloading removed or replaced font files, causing 404 errors, and missed newly added fonts.
+- Fix: Preloaded TTF, WOFF and OTF fonts were labelled as WOFF2.
 - Fix: PHP warning on the front end when a font's saved data was not in the expected format.
 
 = 2.1.19 =
