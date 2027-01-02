@@ -195,6 +195,9 @@ if ( ! class_exists( 'Bsf_Custom_Fonts_Admin' ) ) :
 		public function edit_new_taxonomy_data( $term ) {
 
 			$data = Bsf_Custom_Fonts_Taxonomy::get_font_links( $term->term_id );
+			if ( ! is_array( $data ) ) {
+				$data = array();
+			}
 			$this->edit_new_taxonomy_default_data( $term );
 			?>
 			<tr>
@@ -231,7 +234,12 @@ if ( ! class_exists( 'Bsf_Custom_Fonts_Admin' ) ) :
 		 */
 		public function edit_new_taxonomy_default_data( $term ) {
 			$data = Bsf_Custom_Fonts_Taxonomy::get_font_links( $term->term_id );
-			$this->font_edit_field( 'font_fallback', __( 'Font Fallback', 'custom-fonts' ), __( 'Add the font\'s fallback names with comma(,) separator.  eg. Arial, Serif', 'custom-fonts' ), $data['font_fallback'] );
+			if ( ! is_array( $data ) ) {
+				$data = array();
+			}
+			$font_fallback = isset( $data['font_fallback'] ) && is_string( $data['font_fallback'] ) ? $data['font_fallback'] : '';
+			$font_display  = isset( $data['font-display'] ) && is_string( $data['font-display'] ) ? $data['font-display'] : 'swap';
+			$this->font_edit_field( 'font_fallback', __( 'Font Fallback', 'custom-fonts' ), __( 'Add the font\'s fallback names with comma(,) separator.  eg. Arial, Serif', 'custom-fonts' ), $font_fallback );
 
 			$this->select_default_edit_field(
 				'font-display',
@@ -244,7 +252,7 @@ if ( ! class_exists( 'Bsf_Custom_Fonts_Admin' ) ) :
 					'fallback' => 'Fallback',
 					'optional' => 'Optional',
 				),
-				$data['font-display']
+				$font_display
 			);
 
 		}
